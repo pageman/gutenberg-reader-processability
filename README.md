@@ -16,6 +16,24 @@ python code/verify_release.py
 
 The command checks the 5,272 core-score rows, condition counts, rounded aggregate means, companion-family counts, first-loop acceptance and stopping conditions, and the exact final second-loop mean. Review `docs/portable_verification_report.json` for the frozen passing result.
 
+## Verification without GitHub Actions
+
+GitHub Actions is currently unavailable for this account because hosted jobs are blocked before execution by an account-level billing condition. The repository therefore provides a no-billing local gate and an optional independent webhook verifier.
+
+Install the local gate once in a maintainer clone:
+
+```bash
+sh code/install_local_verifier.sh
+```
+
+Thereafter, a normal `git push` runs the structural verifier and checks every listed SHA-256 value before pushing. To create a dated local attestation outside the committed release tree, run:
+
+```bash
+python code/manual_attestation.py
+```
+
+For independent server-side status reporting, deploy `webhook_verifier/` outside GitHub Actions and configure a signed push webhook. Its deployment boundary and security controls are documented in [`webhook_verifier/README.md`](webhook_verifier/README.md). The GitHub Actions workflow file remains in the repository for future re-enablement, but the hosted workflow is disabled remotely while the account-level billing condition prevents jobs from starting.
+
 ## Repository layout
 
 | Path | Contents |

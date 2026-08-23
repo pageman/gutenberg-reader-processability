@@ -5,14 +5,24 @@
     "sha256": "8e74ed1f3e2ca7119217312980b7ca65fccbd65f12d5bb4e4ff13065bf270c6a"
   },
   {
+    "path": ".githooks/README.md",
+    "bytes": 427,
+    "sha256": "d7ed792032599dc5c19b29d5105549796c7b4b5bd72c11ab18c673fd6cfc0bdc"
+  },
+  {
+    "path": ".githooks/pre-push",
+    "bytes": 226,
+    "sha256": "3197795f38073e005ab139619a094b76f9f0998acacabfb2848180cbcb228a5c"
+  },
+  {
     "path": ".github/workflows/verify-release.yml",
     "bytes": 399,
     "sha256": "fd53af222ea905c516748eb5a6f031983e01326c7f394d5ec85044a264ef34da"
   },
   {
     "path": ".gitignore",
-    "bytes": 240,
-    "sha256": "b2057a9816ecd9610741520618986ec02e8dbc9c8fd74f545e5090609f098dd5"
+    "bytes": 282,
+    "sha256": "7071849c0261974ffa888c5457ed1c2cc8fae53ec0791912839e302bbab1ad28"
   },
   {
     "path": "CITATION.cff",
@@ -26,8 +36,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 3318,
-    "sha256": "6b7c6803e144ab45323aa9db97b807df605e4a139d4564cb9fe889772601d247"
+    "bytes": 4406,
+    "sha256": "683f69901791d408d696d26737da67c280aff4966ac134fc95bd0c27d0a462f6"
   },
   {
     "path": "RELEASE_NOTES_v1.0.0.md",
@@ -38,6 +48,16 @@
     "path": "code/assemble_repository_release.py",
     "bytes": 14499,
     "sha256": "42ec7dd192014dac92dfc207f05905a2899e0c44b82a78446971ff4a9d3e584e"
+  },
+  {
+    "path": "code/install_local_verifier.sh",
+    "bytes": 381,
+    "sha256": "63746d06429304dc0aaa63c8ef3c77288620b34eafa41dc5fa04d5637305eee8"
+  },
+  {
+    "path": "code/manual_attestation.py",
+    "bytes": 3106,
+    "sha256": "36c51f94314f9490a46924fe83adf99b16657bf9ec3f263848d8ec0156eeeea1"
   },
   {
     "path": "code/original_workflow_scripts/analyze_gutenberg_1000_fifth_pass.py",
@@ -36850,6 +36870,11 @@
     "sha256": "9e73ddb43a0d3801abe64ece8e7cb6922e0688336ea6510914e09ecfc00f547a"
   },
   {
+    "path": "docs/NO_BILLING_VERIFICATION.md",
+    "bytes": 1397,
+    "sha256": "11fe18329ced9fed0e3e8bf2f3ce1ef54c8bedb70795b8ec3412d456d6a9eac1"
+  },
+  {
     "path": "docs/README.md",
     "bytes": 4069,
     "sha256": "fe7c845a01ced17720868c8ef39964a15b15a9f5845dac4dfacc104c4961c172"
@@ -37458,5 +37483,35 @@
     "path": "verification/independent_verification.json",
     "bytes": 259,
     "sha256": "649766b8ac24d6ac102eca87790e383d58dd1de329019c56bd19f222ce95fb27"
+  },
+  {
+    "path": "webhook_verifier/.env.example",
+    "bytes": 570,
+    "sha256": "ccc5d66bf80d2eb5443329b04b297c660f327554045ddf1b97d1ed629936830f"
+  },
+  {
+    "path": "webhook_verifier/README.md",
+    "bytes": 2911,
+    "sha256": "36b83c66f25e9562dba533a50af2a69daa5e0881a86da64e2cb1e3c489edde39"
+  },
+  {
+    "path": "webhook_verifier/__pycache__/server.cpython-312.pyc",
+    "bytes": 12521,
+    "sha256": "632025096fb3065fe0c8da5b535e8d2c8e88771051e2e84fd1061e8ca6d09467"
+  },
+  {
+    "path": "webhook_verifier/server.py",
+    "bytes": 7719,
+    "sha256": "caa6bce2f0d32840f6d4b1fc20c047345ceae8073d9410abeabef613d5b1e294"
+  },
+  {
+    "path": "webhook_verifier/test_signature_validation.py",
+    "bytes": 714,
+    "sha256": "5caa70e7a5fc96dc1dbfa0fafef364fd792cb33aaf5ff2d3438d4bc8e929023a"
+  },
+  {
+    "path": "webhook_verifier/trusted_verify_release.py",
+    "bytes": 3483,
+    "sha256": "97635ca656dbb98cf9824387fa4110758999b914338115c3a9f448cbc59973c3"
   }
 ]

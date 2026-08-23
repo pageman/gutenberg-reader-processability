@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Verify the frozen release before a configured maintainer can push.
+set -eu
+
+REPOSITORY_ROOT=$(git rev-parse --show-toplevel)
+cd "$REPOSITORY_ROOT"
+exec python3 code/manual_attestation.py --no-write --quiet
