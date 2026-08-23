@@ -1,0 +1,53 @@
+{
+  "artifacts": 5272,
+  "variants": {
+    "original_excerpt": {
+      "n": 1000,
+      "mean": 0.938,
+      "median": 0.9,
+      "sd": 0.048
+    },
+    "ai_communication": {
+      "n": 1000,
+      "mean": 2.961,
+      "median": 2.96,
+      "sd": 0.037
+    },
+    "plain_english": {
+      "n": 1000,
+      "mean": 2.969,
+      "median": 2.94,
+      "sd": 0.075
+    },
+    "source_critical": {
+      "n": 1000,
+      "mean": 3.301,
+      "median": 3.22,
+      "sd": 0.121
+    },
+    "ste_companion": {
+      "n": 272,
+      "mean": 3.223,
+      "median": 3.2,
+      "sd": 0.042
+    },
+    "amalgamated": {
+      "n": 1000,
+      "mean": 3.923,
+      "median": 3.94,
+      "sd": 0.044
+    }
+  },
+  "families": [
+    "Lexical access",
+    "Sentence processing",
+    "Local cohesion",
+    "Global discourse",
+    "Conceptual modeling",
+    "Evidential processability",
+    "Visual and navigational processability",
+    "Task and transfer processability",
+    "Rhetorical and motivational support",
+    "Inclusion and format resilience"
+  ]
+}

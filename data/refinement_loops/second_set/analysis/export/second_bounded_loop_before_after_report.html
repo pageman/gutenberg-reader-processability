@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Additional Bounded Loop: Before-versus-After Report</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Additional Bounded Loop: Before-versus-After
+Report</h1>
+</header>
+<h1 id="additional-bounded-loop-before-versus-after-report">Additional
+Bounded Loop: Before-versus-After Report</h1>
+<h2 id="decision">Decision</h2>
+<p>The additional bounded refinement set completed <strong>one of four
+permitted rounds</strong> and then stopped. Its 1.0% acceptance rate was
+below the predeclared 2% threshold. This is the intended convergence
+behavior: the loop did not spend the unused rounds producing variants
+with insufficient validated proxy improvement.</p>
+<figure>
+<img src="before_after_bounded_loop_comparison.png"
+alt="Before-versus-after bounded-loop comparison" />
+<figcaption aria-hidden="true">Before-versus-after bounded-loop
+comparison</figcaption>
+</figure>
+<p><em>Figure 1. Processability-proxy trajectory across the two bounded
+loop sets. The line shows the current accepted-parent mean; bars show
+accepted artifacts per loop set. The second set added only ten strict
+score improvements, which triggered its early-stop rule.</em></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Before any loop</th>
+<th style="text-align: right;">After first loop</th>
+<th style="text-align: right;">After second loop</th>
+<th style="text-align: right;">Change, first-to-second baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean proxy (/4)</td>
+<td style="text-align: right;">3.9190</td>
+<td style="text-align: right;">3.9376</td>
+<td style="text-align: right;">3.9384</td>
+<td style="text-align: right;">+0.0008</td>
+</tr>
+<tr class="even">
+<td>Net change from published original-loop baseline</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">+0.0190</td>
+<td style="text-align: right;">+0.0194</td>
+<td style="text-align: right;">+0.0008</td>
+</tr>
+<tr class="odd">
+<td>Accepted improvements in set</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td>Candidates evaluated in set</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="odd">
+<td>Acceptance rate in final round</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td>Mean accepted gain in final round</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0.080/4</td>
+<td style="text-align: right;">0.080/4</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="odd">
+<td>Structural failures</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interpretation">Interpretation</h2>
+<p>The second loop began from the first loop’s final accepted-parent
+state: <strong>3.9376/4</strong>. It ended at <strong>3.9384/4</strong>,
+an incremental change of <strong>+0.0008/4</strong>. Ten companions
+achieved a strict positive gain; 990 candidates tied or did not improve
+their parent under the declared proxy. The gain is real within the
+experiment’s deterministic scoring model, but it is small compared with
+the first loop’s <strong>+0.0190/4</strong> published gain.</p>
+<p>This pattern indicates diminishing returns. The first loop repaired
+the most visible missing support functions. The second loop had fewer
+remaining structural gaps to repair because the current parent state
+already retained source links, non-replacement language, terms,
+boundaries, verification, and next-step structure. A further
+self-optimization round would be unlikely to generate meaningful proxy
+movement without changing the scoring rule, which would break
+comparability.</p>
+<h2 id="before-versus-after-integrity-check">Before-versus-after
+integrity check</h2>
+<p>The prior loop was preserved unchanged. The additional loop used the
+final first-loop parent artifact for each of the 1,000 works.
+Independent verification confirmed 1,000 second-loop records, ten
+accepted artifact files, strictly positive deltas for every accepted
+artifact, retained source-preservation language, one workspace update,
+zero structural failures, a baseline equal to the first-loop final mean,
+and the correct early-stop reason.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Treat <strong>3.9384/4</strong> as the current proxy ceiling for this
+particular companion architecture and deterministic feature model. Do
+not launch a third corpus-wide self-refinement set. The next valuable
+measurement is a human-reader study that tests whether accepted
+second-loop artifacts improve source comprehension, navigation,
+confidence calibration, and perceived preservation of voice relative to
+their parents and rejected candidates.</p>
+</body>
+</html>

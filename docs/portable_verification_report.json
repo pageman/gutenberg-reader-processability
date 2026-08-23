@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "checks": {
+    "core_row_count_5272": true,
+    "core_variant_counts": true,
+    "rounded_core_variant_means": true,
+    "first_loop_accepted_178": true,
+    "first_loop_stop_rule": true,
+    "second_loop_accepted_10": true,
+    "second_loop_final_mean_3_9384": true,
+    "companion_family_counts": true
+  },
+  "variant_counts": {
+    "original_excerpt": 1000,
+    "ai_communication": 1000,
+    "plain_english": 1000,
+    "amalgamated": 1000,
+    "ste_companion": 272,
+    "source_critical": 1000
+  },
+  "rounded_variant_means": {
+    "original_excerpt": 0.94,
+    "ai_communication": 2.96,
+    "plain_english": 2.97,
+    "source_critical": 3.3,
+    "ste_companion": 3.22,
+    "amalgamated": 3.92
+  },
+  "companion_counts": {
+    "ai_communication": 1000,
+    "amalgamated": 1000,
+    "plain_english": 1000,
+    "source_critical": 1000,
+    "ste": 272
+  },
+  "loop_trajectory": {
+    "before_first_loop": 3.919,
+    "after_first_loop_exact": 3.9376,
+    "after_second_loop_exact": 3.9384
+  }
+}

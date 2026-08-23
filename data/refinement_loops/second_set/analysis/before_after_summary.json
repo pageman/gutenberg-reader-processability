@@ -1,0 +1,12 @@
+{
+  "before_any_loop": 3.919,
+  "after_first_loop_reported": 3.938,
+  "before_second_loop_exact": 3.9375999999999998,
+  "after_second_loop_exact": 3.9384,
+  "second_loop_gain": 0.000800000000000356,
+  "total_net_gain_from_reported_baseline": 0.019400000000000084,
+  "second_loop_accepted": 10,
+  "second_loop_acceptance_rate": 0.01,
+  "stop_reason": "acceptance rate below 2%",
+  "verification_passed": true
+}

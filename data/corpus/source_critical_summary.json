@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5-mini",
+  "workers": 10,
+  "works": 1000,
+  "generated": 1000,
+  "cached": 0,
+  "failed": []
+}

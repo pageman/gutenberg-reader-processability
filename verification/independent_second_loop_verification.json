@@ -1,0 +1,14 @@
+{
+  "prior_loop_unchanged": true,
+  "second_records": true,
+  "accepted_count": 10,
+  "failed_count": 0,
+  "accepted_paths_present": true,
+  "all_deltas_strictly_positive": true,
+  "source_preservation_marker_retained": true,
+  "baseline_matches_prior_final": true,
+  "stop_reason": "acceptance rate below 2%",
+  "round_limit_respected": true,
+  "workspace_update_count": 1,
+  "all_pass": true
+}

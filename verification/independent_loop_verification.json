@@ -1,0 +1,23 @@
+{
+  "round_1": {
+    "records": 1000,
+    "accepted": 161,
+    "failures": 0,
+    "all_accepted_artifacts_present": true,
+    "strictly_positive_acceptance": true,
+    "source_markers": true
+  },
+  "round_2": {
+    "records": 1000,
+    "accepted": 17,
+    "failures": 0,
+    "all_accepted_artifacts_present": true,
+    "strictly_positive_acceptance": true,
+    "source_markers": true
+  },
+  "workspace_updates_present": true,
+  "exactly_two_workspace_round_updates": true,
+  "state_stop_reason": "acceptance rate below 2%",
+  "round_limit_respected": true,
+  "all_pass": true
+}

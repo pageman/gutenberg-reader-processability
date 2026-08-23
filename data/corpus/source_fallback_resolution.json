@@ -1,0 +1,62 @@
+{
+  "attempted": 10,
+  "resolutions": [
+    {
+      "gutenberg_id": "1150",
+      "status": "recovered_from_epub",
+      "epub": "pg1150.epub",
+      "bytes": 939086
+    },
+    {
+      "gutenberg_id": "1173",
+      "status": "recovered_from_epub",
+      "epub": "pg1173.epub",
+      "bytes": 235806
+    },
+    {
+      "gutenberg_id": "1175",
+      "status": "recovered_from_epub",
+      "epub": "pg1175.epub",
+      "bytes": 111066
+    },
+    {
+      "gutenberg_id": "1179",
+      "status": "recovered_from_epub",
+      "epub": "pg1179.epub",
+      "bytes": 76048
+    },
+    {
+      "gutenberg_id": "1216",
+      "status": "recovered_from_epub",
+      "epub": "pg1216.epub",
+      "bytes": 338072
+    },
+    {
+      "gutenberg_id": "5001",
+      "status": "recovered_from_epub",
+      "epub": "pg5001.epub",
+      "bytes": 206230
+    },
+    {
+      "gutenberg_id": "7825",
+      "status": "unavailable_after_epub_fallback",
+      "available_epubs": []
+    },
+    {
+      "gutenberg_id": "26839",
+      "status": "unavailable_after_epub_fallback",
+      "available_epubs": []
+    },
+    {
+      "gutenberg_id": "37157",
+      "status": "unavailable_after_epub_fallback",
+      "available_epubs": []
+    },
+    {
+      "gutenberg_id": "50992",
+      "status": "unavailable_after_epub_fallback",
+      "available_epubs": []
+    }
+  ],
+  "completed_at": "2026-08-21T04:28:20.761146+00:00"
+}

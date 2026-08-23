@@ -1,0 +1,25 @@
+{
+  "model": "gpt-5-mini",
+  "max_rounds": 4,
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": 1000,
+      "accepted": 10,
+      "rejected": 990,
+      "failures": 0,
+      "acceptance_rate": 0.01,
+      "mean_accepted_gain": 0.08,
+      "cumulative_accepted": 10,
+      "stop_check": "acceptance rate below 2%"
+    }
+  ],
+  "stop_reason": "acceptance rate below 2%",
+  "prior_loop": {
+    "rounds_completed": 2,
+    "accepted_total": 178,
+    "final_mean": 3.938,
+    "stop_reason": "acceptance rate below 2%"
+  },
+  "second_loop_baseline_mean": 3.938
+}

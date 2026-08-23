@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "candidates": 1000,
+  "accepted": 17,
+  "rejected": 983,
+  "failures": 0,
+  "acceptance_rate": 0.017,
+  "mean_accepted_gain": 0.08,
+  "cumulative_accepted": 178,
+  "stop_check": "acceptance rate below 2%"
+}

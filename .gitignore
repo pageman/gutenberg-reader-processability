@@ -1,0 +1,16 @@
+# Local archives and release assets are uploaded through GitHub Releases.
+*.zip
+
+# LaTeX and document-build by-products.
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Runtime and editor artifacts.
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/

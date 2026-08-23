@@ -1,0 +1,13 @@
+{
+  "corpus_records": 1000,
+  "unique_ids": 1000,
+  "source_texts": 1000,
+  "ai_companions": 1000,
+  "plain_companions": 1000,
+  "ste_companions": 272,
+  "amalgams": 1000,
+  "score_rows": 4272,
+  "expected_score_rows": 4272,
+  "errors": [],
+  "passed": true
+}

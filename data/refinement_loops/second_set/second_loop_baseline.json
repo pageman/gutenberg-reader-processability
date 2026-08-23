@@ -1,0 +1,10 @@
+{
+  "artifact_count": 1000,
+  "mean_proxy": 3.938,
+  "prior_loop": {
+    "rounds_completed": 2,
+    "accepted_total": 178,
+    "final_mean": 3.938,
+    "stop_reason": "acceptance rate below 2%"
+  }
+}

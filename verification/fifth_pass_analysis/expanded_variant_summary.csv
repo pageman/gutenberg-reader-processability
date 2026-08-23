@@ -1,0 +1,7 @@
+variant,label,n,mean,median,sd
+original_excerpt,Original high-friction unit,1000,0.938,0.9,0.048
+ai_communication,AI communication companion,1000,2.961,2.96,0.037
+plain_english,Plain-English companion,1000,2.969,2.94,0.075
+source_critical,Reader-context companion,1000,3.301,3.22,0.121
+ste_companion,ASD-STE100 technical companion,272,3.223,3.2,0.042
+amalgamated,Extreme-readability amalgam,1000,3.923,3.94,0.044

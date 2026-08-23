@@ -1,0 +1,10 @@
+# Visual Asset Register
+
+All four PNGs below are processed experiment outputs staged from the verified analysis workspaces. They are incorporated in the final manuscript and copied unchanged to this publication package.
+
+| Filename | Figure purpose | Description | Suggested caption |
+|---|---|---|---|
+| `expanded_variant_comparison.png` | Core-condition comparison | Bar chart comparing mean deterministic reader-processability proxy scores for the original high-friction unit, AI-communication, plain-English, source-critical, eligibility-limited ASD-STE100, and extreme-readability-amalgam conditions. | Aggregate reader-processability proxy by artifact condition; the controlled-language state is limited to 272 technical/reference works and values are deterministic proxy outputs, not human outcomes. |
+| `expanded_criterion_heatmap.png` | Criterion-family profile | Heatmap showing how each condition distributes support across the ten predeclared reader-processability families, making the distinctive provenance and verification contribution of the source-critical companion visible. | Criterion-family profile across artifact conditions; source-critical companions emphasize evidential boundaries and verification, while amalgams combine eligible support functions. |
+| `bounded_loop_convergence.png` | First-loop convergence | Combined line-and-bar chart of the first bounded set: accepted-parent proxy trajectory and accepted refinements by round, documenting the decline from 161 accepted candidates in Round 1 to 17 in Round 2. | First bounded-loop convergence; a 1.7% second-round acceptance rate triggered the predeclared 2% stop rule. |
+| `before_after_bounded_loop_comparison.png` | Cross-loop before-versus-after comparison | Line-and-bar chart comparing the accepted-parent mean across both loop sets and the number of accepted candidates, including the second set's ten accepted variants and +0.0008/4 gain. | Before-versus-after trajectory across both bounded refinement sets; the second set's minimal proxy gain and 1.0% acceptance rate support stopping further proxy optimization. |

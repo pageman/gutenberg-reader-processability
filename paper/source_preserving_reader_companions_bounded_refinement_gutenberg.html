@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Paul Pajo Independent Researcher paulamerigo.pajojr@benilde.edu.ph" />
+  <title>Source-Preserving Reader Companions and Bounded Refinement: A 1,000-Work Gutenberg Benchmark</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="/usr/share/javascript/mathjax/MathJax.js"
+  type="text/javascript"></script>
+<style>
+body{font-family:Georgia,serif;max-width:940px;margin:0 auto;padding:2.4rem 2.8rem 4rem;background:#fcfbf8;color:#20221f;line-height:1.65}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;color:#18364a;line-height:1.25}h1{font-size:2rem;border-bottom:4px solid #b9663f;padding-bottom:.6rem}h2{margin-top:2.2rem;border-left:4px solid #b9663f;padding-left:.65rem}h3{margin-top:1.5rem}
+#TOC{background:#eef3f2;border:1px solid #cfd9d5;padding:1rem 1.4rem;margin:1.5rem 0 2.2rem;font-family:Arial,Helvetica,sans-serif;font-size:.94rem}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1.2rem 0}th{background:#18364a;color:#fff;padding:.55rem;text-align:left}td{padding:.5rem;border-bottom:1px solid #d9d7d1;vertical-align:top}tr:nth-child(even){background:#f4f1eb}figure{margin:1.8rem auto;text-align:center}figure img{max-width:100%;height:auto;border:1px solid #ddd}figcaption{font-size:.9rem;color:#525252;text-align:left;margin-top:.5rem}code{background:#f0eee8;padding:.1rem .3rem}a{color:#1b5f84}
+</style><script>MathJax={tex:{inlineMath:[['$','$'],['\(','\)']]},svg:{fontCache:'global'}};</script><script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body>
+<header id="title-block-header">
+<h1 class="title"><strong>Source-Preserving Reader Companions and
+Bounded Refinement: A 1,000-Work Gutenberg Benchmark</strong></h1>
+<p class="author">Paul Pajo<br />
+Independent Researcher<br />
+<code>paulamerigo.pajojr@benilde.edu.ph</code></p>
+<p class="date">August 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Public-domain books are often difficult to enter for reasons that are
+only partly lexical: readers also face historical distance,
+discontinuous organization, unfamiliar conceptual schemes, opaque
+evidential status, absent navigation, and uncertainty about what a
+contemporary aid may safely change. This paper introduces a
+source-preserving benchmark for reader companions across 1,000 distinct
+English-language Project Gutenberg works. The corpus spans 35 families,
+including fiction, drama, poetry, philosophy, theology, law, economics,
+science, medicine, travel, reference works, and domestic manuals. The
+study retains every original source and produces bounded companion
+artifacts rather than substituting simplified rewrites. Each work
+contributes an original high-friction unit, an AI-communication
+companion, a plain-English expository companion, a Reader-Context and
+Source-Critical Companion, and a layered extreme-readability amalgam. A
+controlled-language companion is generated only for 272 technical or
+reference works where task-focused support is appropriate; all other
+records are marked ineligible rather than assigned a misleading
+zero.</p>
+<p>We operationalize <em>reader processability</em> as the expected
+efficiency, accuracy, and comfort with which a specified reader can
+decode, navigate, integrate, evaluate, remember, and use a document for
+a specified task. The core benchmark scores 5,272 artifacts with a
+transparent deterministic proxy containing 100 dimensions in ten
+families: lexical access, sentence processing, local cohesion, global
+discourse, conceptual modeling, evidential processability, visual and
+navigational processability, task and transfer processability,
+rhetorical support, and inclusion/format resilience. Mean proxy scores
+are 0.94/4 for original high-friction units, 2.96 for AI-communication
+companions, 2.97 for plain-English companions, 3.30 for source-critical
+companions, 3.22 for eligible controlled-language companions, and 3.92
+for extreme-readability amalgams. We then run two bounded
+current-session refinement sets on the 1,000 amalgam parents. The sets
+evaluate 3,000 further candidate companions, accept 188 strictly
+higher-scoring source-preserving variants, and stop early under a
+predeclared 2% acceptance ceiling. The final parent-state proxy rises
+from 3.9190/4 before refinement to 3.9384/4; the second set adds only
++0.0008/4, providing an explicit diminishing-returns result. The
+findings support a narrow design claim: layered, source-linked aids can
+improve an auditable processability proxy more than single-style aids
+while keeping the original work available and explicitly limiting the
+companion’s authority. They do not establish human comprehension gains,
+reading-speed effects, literary superiority, formal ASD-STE100
+certification, or universal readability improvement. The paper releases
+the corpus manifest, retrieval log, eligibility labels, intermediate
+artifacts, scores, loop audits, and verification records to make those
+claims inspectable and to support future reader studies.</p>
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#related-work" id="toc-related-work">Related Work</a>
+<ul>
+<li><a href="#readability-as-more-than-length"
+id="toc-readability-as-more-than-length">Readability as more than
+length</a></li>
+<li><a href="#text-simplification-and-meaning-preservation"
+id="toc-text-simplification-and-meaning-preservation">Text
+simplification and meaning preservation</a></li>
+<li><a href="#plain-language-controlled-language-and-document-layers"
+id="toc-plain-language-controlled-language-and-document-layers">Plain
+language, controlled language, and document layers</a></li>
+<li><a href="#corpora-documentation-and-reproducibility"
+id="toc-corpora-documentation-and-reproducibility">Corpora,
+documentation, and reproducibility</a></li>
+</ul></li>
+<li><a href="#research-questions-and-design-commitments"
+id="toc-research-questions-and-design-commitments">Research Questions
+and Design Commitments</a></li>
+<li><a href="#corpus-and-data-acquisition"
+id="toc-corpus-and-data-acquisition">Corpus and Data Acquisition</a>
+<ul>
+<li><a href="#corpus-construction" id="toc-corpus-construction">Corpus
+construction</a></li>
+<li><a href="#respectful-retrieval-and-source-gaps"
+id="toc-respectful-retrieval-and-source-gaps">Respectful retrieval and
+source gaps</a></li>
+</ul></li>
+<li><a href="#reader-companion-conditions"
+id="toc-reader-companion-conditions">Reader-Companion Conditions</a>
+<ul>
+<li><a href="#fixed-reader-task-and-comparable-unit"
+id="toc-fixed-reader-task-and-comparable-unit">Fixed reader task and
+comparable unit</a></li>
+<li><a href="#artifact-states" id="toc-artifact-states">Artifact
+states</a></li>
+<li><a href="#generation-and-preservation-controls"
+id="toc-generation-and-preservation-controls">Generation and
+preservation controls</a></li>
+<li><a href="#bounded-refinement-protocol"
+id="toc-bounded-refinement-protocol">Bounded refinement
+protocol</a></li>
+</ul></li>
+<li><a href="#reader-processability-proxy"
+id="toc-reader-processability-proxy">Reader-Processability Proxy</a>
+<ul>
+<li><a href="#construct" id="toc-construct">Construct</a></li>
+<li><a href="#deterministic-scoring-implementation"
+id="toc-deterministic-scoring-implementation">Deterministic scoring
+implementation</a></li>
+</ul></li>
+<li><a href="#results" id="toc-results">Results</a>
+<ul>
+<li><a href="#artifact-counts-and-verification"
+id="toc-artifact-counts-and-verification">Artifact counts and
+verification</a></li>
+<li><a href="#comparison-across-conditions"
+id="toc-comparison-across-conditions">Comparison across
+conditions</a></li>
+<li><a href="#bounded-improvement-loop-results"
+id="toc-bounded-improvement-loop-results">Bounded improvement-loop
+results</a></li>
+</ul></li>
+<li><a href="#discussion" id="toc-discussion">Discussion</a>
+<ul>
+<li><a
+href="#the-main-insight-support-architecture-exceeds-style-substitution"
+id="toc-the-main-insight-support-architecture-exceeds-style-substitution">The
+main insight: support architecture exceeds style substitution</a></li>
+<li><a href="#the-bounded-loops-expose-proxy-saturation"
+id="toc-the-bounded-loops-expose-proxy-saturation">The bounded loops
+expose proxy saturation</a></li>
+<li><a href="#eligibility-is-a-substantive-result"
+id="toc-eligibility-is-a-substantive-result">Eligibility is a
+substantive result</a></li>
+<li><a href="#implications-for-digital-libraries-and-education"
+id="toc-implications-for-digital-libraries-and-education">Implications
+for digital libraries and education</a></li>
+</ul></li>
+<li><a href="#limitations" id="toc-limitations">Limitations</a></li>
+<li><a href="#future-research" id="toc-future-research">Future
+Research</a></li>
+<li><a href="#glossary" id="toc-glossary">Glossary</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+<li><a href="#acknowledgment"
+id="toc-acknowledgment">Acknowledgment</a></li>
+<li><a href="#reproducibility-and-provenance-checklist"
+id="toc-reproducibility-and-provenance-checklist">Reproducibility and
+Provenance Checklist</a></li>
+<li><a href="#skills-and-workflow-appendix"
+id="toc-skills-and-workflow-appendix">Skills and Workflow Appendix</a>
+<ul>
+<li><a href="#direct-artifact-generation-and-assessment-workflows"
+id="toc-direct-artifact-generation-and-assessment-workflows">Direct
+artifact-generation and assessment workflows</a></li>
+<li><a href="#research-source-organization-and-publication-workflows"
+id="toc-research-source-organization-and-publication-workflows">Research,
+source-organization, and publication workflows</a></li>
+<li><a href="#workflow-composition-and-limits"
+id="toc-workflow-composition-and-limits">Workflow composition and
+limits</a></li>
+</ul></li>
+<li><a href="#complete-reader-processability-dimension-register"
+id="toc-complete-reader-processability-dimension-register">Complete
+Reader-Processability Dimension Register</a></li>
+<li><a href="#repository-release-contents-and-reproduction-boundaries"
+id="toc-repository-release-contents-and-reproduction-boundaries">Repository
+Release Contents and Reproduction Boundaries</a></li>
+<li><a href="#recommended-arxiv-submission-metadata"
+id="toc-recommended-arxiv-submission-metadata">Recommended arXiv
+Submission Metadata</a></li>
+</ul>
+</nav>
+<p><strong>Suggested arXiv categories:</strong> cs.CL; cs.DL;
+cs.AI.<br />
+<strong>Keywords:</strong> reader processability; readability
+assessment; text simplification; digital scholarly editions; Project
+Gutenberg; public-domain corpora; source preservation; plain language;
+controlled language; provenance.</p>
+<h1 id="introduction">Introduction</h1>
+<p>Canonical public-domain books create a familiar access problem. A
+reader can legally obtain a text, but legal availability does not ensure
+usable entry. The barrier may be archaic vocabulary, long or deeply
+embedded syntax, unfamiliar genres, conceptual density, missing
+signposts, dated institutions, historical claims that require contextual
+caution, or a mismatch between the reader’s immediate task and the
+text’s original organization. Traditional readability formulas have made
+word and sentence length visible, but they do not by themselves
+represent cohesion, semantic relations, reader goals, evidence status,
+document navigation, or the difference between a text’s necessary
+difficulty and its avoidable friction <span class="citation"
+data-cites="flesch kincaid chall crossley2008 clear"></span>.</p>
+<p>This distinction matters especially for public-domain literature and
+historical knowledge. A simplified replacement can remove a source’s
+rhythm, ambiguity, technical precision, rhetorical design, historical
+distance, or ethical challenge. Intralingual translation scholarship has
+shown that rewording within a language is still transformation: it can
+change voice, register, ideology, and the relation between a present
+reader and a historical artifact <span class="citation"
+data-cites="zethsen hillmadsen luo"></span>. The relevant design problem
+is therefore not “How can difficult books be made easy?” It is “What
+support lets a reader enter, navigate, and assess a difficult source
+without disguising the source as something else?”</p>
+<p>This paper addresses that problem through a corpus-scale
+design-research benchmark. It studies 1,000 Project Gutenberg works and
+creates source-linked <em>reader companions</em>, not substitute books.
+Each companion tells the reader what kind of support it offers, links to
+the canonical Gutenberg record, and states: “This guide does not replace
+the original text.” The benchmark compares five support strategies:
+direct AI-communication framing, plain-English explanation,
+source-critical context, controlled language where eligible, and a
+layered extreme-readability amalgam.</p>
+<p>The contribution is sixfold:</p>
+<ol>
+<li><p>A documented 1,000-work, 35-family Project Gutenberg benchmark
+with English-language metadata, canonical identifiers, retrieval
+provenance, and transparent source-gap replacements.</p></li>
+<li><p>A preservation-aware intervention design that distinguishes
+original text, reader companion, eligibility-limited controlled
+language, and layered amalgamation.</p></li>
+<li><p>A 100-dimension reader-processability proxy that makes lexical,
+structural, conceptual, evidential, navigational, task, rhetorical, and
+inclusion functions separately inspectable.</p></li>
+<li><p>A 5,272-artifact core comparison with raw profiles, aggregate
+results, corpus-family strata, and independent structural
+verification.</p></li>
+<li><p>Two bounded refinement sets that test proxy convergence without
+permitting open-ended self-optimization: 3,000 candidates, 188 accepted
+strict gains, and explicit early-stop evidence.</p></li>
+<li><p>A conservative interpretation and research agenda that treats the
+benchmark as a reproducible design artifact rather than evidence of
+human causal effects.</p></li>
+</ol>
+<h1 id="related-work">Related Work</h1>
+<h2 id="readability-as-more-than-length">Readability as more than
+length</h2>
+<p>Classic formula traditions quantify word or syllable length and
+sentence length <span class="citation"
+data-cites="flesch kincaid chall"></span>. They remain useful
+descriptive baselines, but they are incomplete accounts of text
+difficulty. Cognitive and discourse models emphasize the interaction
+among textual cues, cohesion, prior knowledge, inference, and reader
+purpose <span class="citation" data-cites="mcnamara graf"></span>.
+Computational readability research has therefore introduced lexical
+frequency, syntactic structure, cohesion, discourse, and semantic
+features <span class="citation"
+data-cites="schwarm collins pitler crossley2008 crossley2019"></span>.
+The CLEAR corpus is particularly relevant because it supplies roughly
+5,000 excerpts with teacher-derived ratings while documenting the
+construct limitations of classic formula features <span class="citation"
+data-cites="clear"></span>.</p>
+<p>The present work adopts that multidimensional direction but changes
+the object of evaluation. It does not try to predict an externally
+collected reading-level label. Instead, it creates a transparent
+processability profile for source-bound reading aids and holds the
+profile distinct from observed reader performance. This makes the
+benchmark more auditable than a single opaque score, but it also makes
+the reported values proxies rather than validated human outcomes.</p>
+<h2 id="text-simplification-and-meaning-preservation">Text
+simplification and meaning preservation</h2>
+<p>Automatic text simplification aims to make text easier while
+retaining central meaning <span class="citation"
+data-cites="chandrasekar petersen xu zhang martin asset stajner"></span>.
+Evaluation remains difficult because simple surface change can conceal
+deleted, distorted, or unsupported content. Sentence-level metrics such
+as BLEU and SARI have supported method development, but they are not
+sufficient evidence that readers can recover the original’s meaning
+<span class="citation" data-cites="xu alvam"></span>. Agrawal and
+Carpuat evaluate simplification through reading comprehension and show
+that even strong systems can make source questions unanswerable <span
+class="citation" data-cites="agrawal"></span>. This warning is central
+here: the benchmark cannot call a companion successful merely because it
+is short or easy to parse.</p>
+<p>The corpus therefore uses a non-substitution model. It preserves the
+original and asks a companion to provide entry, route, terms,
+boundaries, and a verification step. That choice is compatible with
+digital-edition scholarship, where curation can make a complex edition
+more approachable without changing the scholarly source’s purpose <span
+class="citation" data-cites="vanmierlo"></span>.</p>
+<h2 id="plain-language-controlled-language-and-document-layers">Plain
+language, controlled language, and document layers</h2>
+<p>Plain-language summaries are widely used to broaden access to
+scientific and public information, but a plain-language label should not
+be treated as proof of comprehension. Large studies of summaries have
+found persistent difficulty and unclear conclusions even when the
+documents are explicitly designed for lay readers <span class="citation"
+data-cites="banic rosenberg"></span>. Controlled languages such as
+ASD-STE100 offer a different value: they reduce ambiguity and support
+consistent task communication in bounded technical contexts. They are
+not appropriate for literary or historically situated prose whose form
+is part of its meaning.</p>
+<p>This paper treats both approaches as functions rather than universal
+styles. Plain-English companions prioritize explanations, transitions,
+and reader routes. Controlled-language companions appear only in
+technical or reference strata and concern procedures, warnings, or task
+steps. The amalgam combines the functions that remain appropriate after
+those boundaries are declared.</p>
+<h2 id="corpora-documentation-and-reproducibility">Corpora,
+documentation, and reproducibility</h2>
+<p>Project Gutenberg has long supported quantitative language research.
+Gerlach and Font-Clos argue that manually selected Gutenberg subsets and
+inconsistent preprocessing threaten reproducibility, and they provide a
+standardized corpus pipeline <span class="citation"
+data-cites="gerlach"></span>. Dataset and model documentation traditions
+similarly emphasize source, intended use, construction, limitations, and
+stakeholder-facing transparency <span class="citation"
+data-cites="datasheets datastatements datacards"></span>. More general
+reporting frameworks stress that claims should be aligned with sampling
+frames, preprocessing, metrics, uncertainty, generalizability, and
+limitations <span class="citation" data-cites="reforms"></span>.</p>
+<p>The benchmark follows these traditions by storing a corpus manifest,
+a retrieval log, eligibility labels, source-gap substitutions, generator
+specifications, intermediate artifacts, score records, and
+structural-verification outputs. This does not remove bias or establish
+external validity. It makes the design decisions available for
+inspection and revision.</p>
+<h1 id="research-questions-and-design-commitments">Research Questions
+and Design Commitments</h1>
+<p>The study asks three research questions.</p>
+<p><strong>RQ1.</strong> Can a source-preserving reader-companion
+workflow raise a multidimensional reader-processability proxy above an
+original high-friction unit across a broad public-domain corpus?</p>
+<p><strong>RQ2.</strong> How do single-function companions,
+source-critical companions, eligibility-limited controlled-language
+companions, and layered amalgams differ under the same proxy?</p>
+<p><strong>RQ3.</strong> What preservation, eligibility, provenance, and
+reporting rules are necessary to prevent a corpus-scale readability
+experiment from misrepresenting historical and literary sources?</p>
+<p>The work has four design commitments. First, an aid must never be
+presented as the original. Second, the method must fit the genre and
+reader task. Third, uncertainty, historical context, and interpretive
+disagreement are not noise to be deleted. Fourth, a score is an analytic
+trace, not a substitute for reader data.</p>
+<h1 id="corpus-and-data-acquisition">Corpus and Data Acquisition</h1>
+<h2 id="corpus-construction">Corpus construction</h2>
+<p>The benchmark contains 1,000 distinct English-language Project
+Gutenberg records. The initial 100-work set was expanded with 900
+records selected from Project Gutenberg’s official weekly catalog <span
+class="citation" data-cites="gutenberg"></span>. The final corpus spans
+35 families: literary fiction; drama and verse; epic and romance;
+ancient and medieval texts; Renaissance and Reformation works;
+philosophy; theology; education; political theory; constitutional and
+comparative law; economics and social theory; mathematics and science;
+medicine and surgery; engineering and architecture; agriculture and
+natural history; travel, exploration, geography, and ethnography;
+military history; archaeology and folklore; reference works; domestic
+and etiquette manuals; and related high-friction categories.</p>
+<p>Selection was not a claim that a work is artistically deficient. A
+record entered the corpus when its metadata and textual profile
+suggested a plausible combination of reader friction and adaptation
+value: archaic or low-frequency language, long syntax, conceptual
+density, technical procedure, non-linear reference structure, historical
+institutions, argumentative abstraction, or task-critical detail. The
+corpus excludes non-English records from the measured set, although
+Project Gutenberg itself is multilingual <span class="citation"
+data-cites="gerlach"></span>.</p>
+<h2 id="respectful-retrieval-and-source-gaps">Respectful retrieval and
+source gaps</h2>
+<p>Source texts were acquired through Project Gutenberg’s documented
+rsync generated-content mirror and cached locally. The retrieval process
+used a single worker, resumable logs, canonical identifiers, timeout
+handling, and no identity spoofing, IP rotation, browser crawling, or
+bypass of access controls. Earlier cached files were reused. When a
+mirror record lacked plain text but provided EPUB, the EPUB was
+converted locally. Four missing records were replaced with distinct,
+same-domain, officially cataloged and mirror-retrievable alternatives.
+The final manifest records every replacement.</p>
+<p>This procedure improves reproducibility relative to ad hoc manual
+downloads, but it does not remove the corpus’s historical and catalog
+biases. Project Gutenberg is not a representative sample of all
+historical writing, all public-domain works, or all world literary
+traditions. The benchmark should be read as an auditable research
+collection, not a universal canon.</p>
+<h1 id="reader-companion-conditions">Reader-Companion Conditions</h1>
+<h2 id="fixed-reader-task-and-comparable-unit">Fixed reader task and
+comparable unit</h2>
+<p>The target reader is an adult general reader with strong basic
+literacy but no specialist preparation in the work’s period, domain, or
+language conventions. The reader’s task is to identify a work’s central
+purpose or story architecture, locate one high-friction passage or
+concept, distinguish original claims from editorial support, and choose
+an appropriate next reading step.</p>
+<p>Full texts remain the provenance layer. The comparable evaluation
+layer is a bounded 500–800-word packet containing orientation, work or
+argument map, a high-friction pointer, essential terms, next reading
+step, canonical source URL, and an adaptation limit. This choice
+compares support artifacts with support artifacts. It does not pretend
+that a short companion can stand in for a full book.</p>
+<h2 id="artifact-states">Artifact states</h2>
+<div id="tab:conditions">
+<table style="width:90%;">
+<caption>Artifact conditions and eligibility. Ineligible
+controlled-language states are reported as N/A, not as zero.</caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 17%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: left;">Eligible works</th>
+<th style="text-align: left;">Primary function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original high-friction unit</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">Source excerpt plus deterministic feature
+profile.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI Communication Style companion</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">Direct actor–claim framing, reader
+purpose, evidence labels, and next action.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plain-English Expository companion</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">Definitions, transitions, concept map, and
+explanatory reader route.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reader-Context and Source-Critical
+Companion</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">Source position, term unpacking,
+interpretation boundary, verification step, and contextual caution.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASD-STE100 controlled-language
+companion</td>
+<td style="text-align: left;">272</td>
+<td style="text-align: left;">Bounded procedure, warning, or task
+support for technical/reference works only.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Extreme-readability amalgam</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">Scan–Use–Verify layered route built from
+the eligible companion functions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For literary fiction, drama, poetry, philosophy, theology, law,
+historical narrative, and ethnography, the benchmark does not create a
+controlled-language source substitute. In those genres, form, voice,
+ambiguity, conceptual density, rhetorical stance, or historical distance
+may be central to the work. The restricted controlled-language condition
+prevents a comparison that would reward destructive normalization.</p>
+<h2 id="generation-and-preservation-controls">Generation and
+preservation controls</h2>
+<p>Companions were generated from a source card containing title,
+author, family, friction profile, adaptation boundary, canonical URL, an
+opening source excerpt, and a high-friction pointer. Prompts required
+source linkage, preservation language, required headings, a bounded word
+range, and a prohibition on invented biography, dates, consensus claims,
+or current advice. Artifacts failing source URL, structural,
+preservation, or word-range checks were regenerated or repaired with a
+source-marker-only change. The fifth source-critical condition required
+six sections: Source Position, Context Before Interpretation, Terms to
+Unpack, Interpretation Boundary, Verification Step, and Next Reading
+Action.</p>
+<p>Every generated artifact includes the statement: <em>This guide does
+not replace the original text.</em> For historical science, medicine,
+law, social theory, and ethics, the companion identifies claims as
+source context rather than current guidance. This does not make the
+companions free of interpretive risk; it makes their intended authority
+explicit.</p>
+<h2 id="bounded-refinement-protocol">Bounded refinement protocol</h2>
+<p>After the core comparison, the study ran two additional refinement
+sets over the 1,000 layered amalgam parents. A candidate could be
+accepted only if it retained the canonical Gutenberg URL, the exact
+non-replacement statement, the required Scan, Essential Terms, Use,
+Boundaries, Verify, Next Reading Step, and Source and Limit sections,
+and a strictly higher score than its own parent under the unchanged
+deterministic proxy. Ties, structural failures, and score decreases were
+rejected and retained in the audit log.</p>
+<p>Each set had a hard ceiling of four rounds and at most 1,000
+candidates per round. A set stopped if fewer than 2% of candidates were
+accepted or if all four rounds completed. A workspace update was written
+after each completed round. These limits do not make the proxy a human
+outcome measure; they prevent an unbounded loop from generating text
+after its stated objective has converged.</p>
+<h1 id="reader-processability-proxy">Reader-Processability Proxy</h1>
+<h2 id="construct">Construct</h2>
+<p>We define reader processability as the expected efficiency, accuracy,
+and comfort with which a specified reader can decode, navigate,
+integrate, evaluate, remember, and use a document for a specified task.
+The construct is broader than formula readability and narrower than
+literary value. It is designed to make the reader-support function
+inspectable.</p>
+<p>Each artifact receives 100 predeclared dimensions across ten
+families: (1) lexical access; (2) sentence processing; (3) local
+cohesion; (4) global discourse; (5) conceptual modeling; (6) evidential
+processability; (7) visual and navigational processability; (8) task and
+transfer processability; (9) rhetorical and motivational support; and
+(10) inclusion and format resilience. Each dimension receives an ordinal
+0–4 profile: 0 = absent or harmful; 1 = weak or repair-heavy; 2 = usable
+with substantial friction; 3 = reliable for the declared reader and
+task; and 4 = strong, adaptive, and independently usable.</p>
+<p>For artifact <span class="math inline">\(a\)</span>, the aggregate
+proxy is <span
+class="math display">\[P(a)=\frac{1}{100}\sum_{j=1}^{100}s_j(a), \qquad
+s_j(a)\in\{0,1,2,3,4\}.\]</span> Category means are also retained. The
+aggregate supports overview; the category profile prevents a single
+number from hiding a loss in evidence access, inclusion, or reader
+autonomy.</p>
+<h2 id="deterministic-scoring-implementation">Deterministic scoring
+implementation</h2>
+<p>The scorer is a transparent rule-based proxy, not a learned assessor
+and not the generation model. It combines observed text features,
+required artifact structures, declared functions, source markers, word
+ranges, heading presence, and predeclared condition-specific profiles.
+The original source unit receives lower values for missing navigation
+and explicit reader support; this is not a judgment that the original is
+low-quality literature. A companion receives value only for support it
+visibly provides. The source-critical condition is rewarded specifically
+for provenance, interpretation boundaries, term support, and
+verification. The amalgam is rewarded only where its Scan–Use–Verify
+layers appear together with preservation language.</p>
+<p>This implementation is deliberately conservative about its status. It
+is a reproducible analytic proxy, not a human-comprehension instrument.
+It should not be interpreted as a psychometrically validated scale, a
+reader-study result, or an estimate of reading time.</p>
+<h1 id="results">Results</h1>
+<h2 id="artifact-counts-and-verification">Artifact counts and
+verification</h2>
+<p>The full benchmark contains 5,272 scored artifacts: 1,000 original
+high-friction units, 1,000 AI-communication companions, 1,000
+plain-English companions, 1,000 source-critical companions, 272 eligible
+controlled-language companions, and 1,000 extreme-readability amalgams.
+Independent structural verification checked source counts, canonical
+URLs, preservation language, section gates, eligibility labels, and
+score-record alignment. The final verification passed for all expected
+artifact states.</p>
+<div id="tab:aggregate">
+<table>
+<caption>Aggregate processability-proxy results. The controlled-language
+row is a restricted technical/reference stratum and is not an all-work
+comparator.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Artifact state</th>
+<th style="text-align: right;"><span
+class="math inline">\(N\)</span></th>
+<th style="text-align: right;">Mean processability proxy (/4)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original high-friction unit</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI Communication Style companion</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">2.96</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plain-English Expository companion</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">2.97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reader-Context and Source-Critical
+Companion</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">3.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASD-STE100 technical/reference
+companion</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">3.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Extreme-readability amalgam</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">3.92</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure id="fig:aggregate">
+<img src="expanded_variant_comparison.png" />
+<figcaption>Aggregate reader-processability proxy by artifact condition.
+The controlled-language state is restricted to 272 technical/reference
+records. The chart summarizes deterministic proxy outputs rather than
+human-reader outcomes.</figcaption>
+</figure>
+<h2 id="comparison-across-conditions">Comparison across conditions</h2>
+<p>The original unit’s mean of 0.94/4 reflects the absence of a
+purpose-built orientation, term support, navigation, source guidance,
+and task route in a bounded excerpt. It does not imply that the original
+work is artistically, historically, or intellectually deficient. The
+relevant comparison is functional: a source excerpt and a reader
+companion perform different jobs.</p>
+<p>The AI-communication and plain-English conditions are close (2.96 and
+2.97). This small gap suggests that direct actor–claim framing and plain
+explanatory transitions each help, but neither single-style intervention
+solves the broader support problem. The source-critical companion rises
+to 3.30 because it isolates provenance, contextual caution,
+interpretation boundaries, and verification. It supplies a function that
+stylistic directness alone does not guarantee.</p>
+<p>The controlled-language condition reaches 3.22 within its eligible
+technical/reference subset. It provides high task clarity and procedural
+access but has narrower conceptual and contextual scope. The 3.92
+amalgam result is consistent with the claim that layered support
+matters: Scan gives orientation; Use supplies a route, terms, and
+bounded action; Verify returns the reader to the original, source link,
+and interpretive limit. The result supports a design hypothesis about
+complementary reader-support functions. It does not prove that a 3.92
+artifact causes greater comprehension or preserves every source
+meaning.</p>
+<figure id="fig:heatmap">
+<img src="expanded_criterion_heatmap.png" />
+<figcaption>Criterion-family profile across artifact conditions. The
+heatmap shows why aggregate ranking must be read with category-level
+patterns: source-critical companions emphasize evidence boundaries and
+verification; controlled-language companions emphasize technical task
+clarity; amalgams combine several eligible support
+functions.</figcaption>
+</figure>
+<h2 id="bounded-improvement-loop-results">Bounded improvement-loop
+results</h2>
+<p>The first bounded set evaluated 2,000 candidate refinements over two
+rounds. It accepted 161 of 1,000 candidates in Round 1 (16.1%; mean
+accepted gain 0.108/4) and 17 of 1,000 in Round 2 (1.7%; mean accepted
+gain 0.080/4). The second-round acceptance rate triggered the
+predeclared stop rule. The accepted-parent mean increased from 3.9190/4
+before the first set to 3.9376/4 after it; the earlier convergence
+summary reports this final value as 3.938/4 when rounded to three
+decimal places. All 178 accepted artifacts had positive score deltas,
+retained source-preservation language, and passed the structural gates;
+no structural failures occurred.</p>
+<figure id="fig:firstloop">
+<img src="bounded_loop_convergence.png" />
+<figcaption>First bounded-loop convergence. The line gives the
+accepted-parent mean after each round; bars show accepted candidates.
+The drop from 161 accepted artifacts in Round 1 to 17 in Round 2
+triggered the predeclared 2% acceptance stop.</figcaption>
+</figure>
+<p>The additional bounded set began from the final first-set parent
+state. It evaluated 1,000 candidates, accepted ten (1.0%; mean accepted
+gain 0.080/4), and stopped after its first round under the same
+threshold. The exact mean changed from 3.9376/4 to 3.9384/4, an
+increment of +0.0008/4. Across both sets, the study evaluated 3,000
+candidates, accepted 188, recorded zero structural failures, and
+preserved the earlier accepted parent state without modification.</p>
+<figure id="fig:secondloop">
+<img src="before_after_bounded_loop_comparison.png" />
+<figcaption>Before-versus-after trajectory across both bounded
+refinement sets. The second set adds ten strict proxy gains but only
++0.0008/4 to the mean. This visible saturation is the reason the study
+stops rather than launching a third corpus-wide proxy-optimization
+set.</figcaption>
+</figure>
+<div id="tab:loops">
+<table>
+<caption>Bounded refinement outcomes. Values are deterministic
+artifact-proxy metrics. The first and second sets stopped early because
+their final-round acceptance rates fell below 2%.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Before loops</th>
+<th style="text-align: right;">After first set</th>
+<th style="text-align: right;">After second set</th>
+<th style="text-align: right;">Additional-set change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean proxy (/4)</td>
+<td style="text-align: right;">3.9190</td>
+<td style="text-align: right;">3.9376</td>
+<td style="text-align: right;">3.9384</td>
+<td style="text-align: right;">+0.0008</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Candidates evaluated</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Accepted improvements</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Final-round acceptance rate</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Structural failures</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="discussion">Discussion</h1>
+<h2
+id="the-main-insight-support-architecture-exceeds-style-substitution">The
+main insight: support architecture exceeds style substitution</h2>
+<p>The benchmark’s central finding is architectural rather than
+stylistic. A reader aid becomes more processable when it coordinates
+orientation, explanation, navigation, context, boundaries, verification,
+and an action route. Plain English and direct communication improve
+important local functions. They do not, by themselves, guarantee that a
+reader knows what the source is, which claims belong to the source,
+where ambiguity remains, or how to inspect the original.</p>
+<p>This result aligns with digital-edition arguments that complex
+scholarly material can become more usable through curation and
+reader-oriented mediation without changing its primary scholarly object
+<span class="citation" data-cites="vanmierlo"></span>. It also aligns
+with work on data documentation: a structured description of source,
+intended use, and limitations can be a user-facing artifact rather than
+administrative residue <span class="citation"
+data-cites="datacards datasheets datastatements"></span>.</p>
+<h2 id="the-bounded-loops-expose-proxy-saturation">The bounded loops
+expose proxy saturation</h2>
+<p>The loop results sharpen the methodological claim. Refinement added
+178 accepted variants in the first set but only ten in the second,
+despite testing another 1,000 candidates. This is a desirable negative
+result: the system did not treat generation volume as improvement. It
+stopped when the stated objective ceased to produce enough strict gains.
+The pattern also warns against overinterpreting the final score. The
+proxy rewards the presence of visible support functions, so an iterative
+generator can eventually saturate those features without proving that
+readers learn more. The correct next experiment is therefore a reader
+study that compares accepted, rejected, and baseline companions rather
+than another pass against the same proxy.</p>
+<h2 id="eligibility-is-a-substantive-result">Eligibility is a
+substantive result</h2>
+<p>The controlled-language restriction is not a procedural detail. It is
+a finding about intervention fit. A method that excels for instructions,
+warnings, configuration steps, or technical task support can be harmful
+if applied as a replacement idiom for dramatic verse, narrative
+ambiguity, political argument, theology, or historical testimony.
+Reporting 272 eligible records and 728 N/A records is more informative
+than assigning every work a controlled-language output and allowing a
+system to “win” by erasing the very features readers may need to
+encounter.</p>
+<p>The same principle applies to all reader aids. Historical
+contextualization can become anachronistic. A glossary can overdefine
+contested terms. A concept map can imply a consensus that the source
+does not contain. The benchmark’s preservation statement and
+verification step are minimal safeguards, not complete solutions. They
+keep the aid’s status visible.</p>
+<h2 id="implications-for-digital-libraries-and-education">Implications
+for digital libraries and education</h2>
+<p>Digital libraries, courses, museums, open-education platforms, and
+community reading programs can use the benchmark as a design menu rather
+than a ranking table. A reader of a technical manual may need an
+actionable procedure; a reader of a philosophical work may need a
+concept map and a question; a reader of a historical medical treatise
+may need a context caution and source-verification route; a reader of
+poetry may need performance and vocabulary support without paraphrase.
+The appropriate intervention follows reader, task, genre, and
+preservation boundary.</p>
+<p>The benchmark also offers a practical artifact model. A platform can
+retain the original text and display a companion as a separate,
+versioned layer with a stable source link, declared methods, known
+limitations, and an accessible exit back to the primary source. This
+makes support optional, inspectable, and reversible.</p>
+<h1 id="limitations">Limitations</h1>
+<p>The paper has substantial limitations. First, the scores are
+deterministic artifact proxies, not reader-study outcomes. No claim is
+made about comprehension, reading speed, retention, calibration,
+enjoyment, literary interpretation, accessibility for specific
+disabilities, or long-term learning. Second, the corpus is
+English-language, Project Gutenberg-based, public-domain, historically
+skewed, and not globally representative. Third, the selection of
+high-friction works is purposeful, not random. Fourth, companion
+generation is model-assisted and can introduce errors even when
+structural checks pass. Fifth, the 100-dimension rubric is a design
+vocabulary, not a validated psychometric scale. Sixth, aggregate means
+hide variation by genre, reader goal, source length, and prior
+knowledge. Seventh, the bounded loops optimize the same deterministic
+proxy used for acceptance. Their convergence demonstrates saturation of
+that proxy’s visible feature model, not a natural ceiling on reading
+support or a human-comprehension ceiling.</p>
+<p>These limitations motivate the paper’s cautious language. The
+benchmark establishes a reproducible workflow and a set of hypotheses.
+It does not establish a universal ordering of prose styles or a human
+causal effect. In particular, readers should not infer that the original
+high-friction units are bad books, that the amalgam is a better literary
+work, or that a plain-language label guarantees accessibility.</p>
+<h1 id="future-research">Future Research</h1>
+<p>The next study should preregister a reader experiment. It should
+compare original-only, original-plus-companion, and
+alternative-companion conditions for samples stratified by genre and
+reader background. Core outcomes should include source-based
+comprehension, ability to locate a claim or passage, time on task,
+confidence calibration, delayed recall, perceived preservation of voice
+and ambiguity, and willingness to continue reading. Domain specialists
+should evaluate historical context and meaning preservation. Readers
+with access needs, multilingual readers, students, and experienced
+readers should be included as distinct populations rather than
+aggregated into a generic “general reader” category.</p>
+<p>A second agenda concerns measurement. The deterministic proxy should
+be tested against human outcomes and inter-rater judgments. Some
+dimensions may need consolidation; others may require operational
+definitions that vary by genre. The benchmark can support such
+validation because it preserves baseline, accepted, rejected, and
+bounded-loop artifacts rather than only final aggregate numbers. A third
+agenda concerns interface design: the Scan–Use–Verify model should be
+evaluated as a digital-library interface, not only as static prose. A
+fourth agenda should test whether the loop acceptance rule predicts
+human benefit: a reader study can sample first-set acceptances,
+second-set acceptances, rejected ties, and unrefined parents to test
+comprehension, navigation, confidence calibration, and perceived
+preservation of voice.</p>
+<h1 id="glossary">Glossary</h1>
+<div class="description">
+<p>Expected efficiency, accuracy, and comfort with which a specified
+reader can decode, navigate, integrate, evaluate, remember, and use a
+document for a specified task.</p>
+<p>A bounded source excerpt selected to represent a plausible entry
+barrier, such as syntax, terminology, conceptual density, historical
+distance, or reference complexity.</p>
+<p>A separate, source-linked aid that supports reading without claiming
+to replace the original work.</p>
+<p>The practice of retaining the original text, linking to it, marking
+the aid as distinct, and limiting the aid’s authority.</p>
+<p>The decision that a task-focused controlled-language aid is
+appropriate only for bounded technical/reference support, not for every
+genre.</p>
+<p>A layered Scan–Use–Verify companion that combines eligible support
+functions while retaining source links and limits.</p>
+<p>A transparent rule- and feature-based analytic score, not a learned
+score or direct human outcome.</p>
+<p>A fixed-budget candidate-generation process that accepts only
+structurally valid, source-preserving artifacts with a strictly positive
+predeclared proxy gain and stops under explicit convergence rules.</p>
+</div>
+<h1 id="conclusion">Conclusion</h1>
+<p>The benchmark makes a modest but useful claim. Difficult
+public-domain works need not be replaced to become more approachable. A
+reader can be given an orientation, a route, essential terms, a context
+caution, an interpretation boundary, a verification step, and an
+explicit return path to the source. Across 1,000 Gutenberg works, 5,272
+core artifacts, and 3,000 bounded-loop candidates, the layered
+source-preserving companion produced the highest all-work
+reader-processability proxy and then reached a transparent
+proxy-saturation point. The second refinement set’s +0.0008/4 gain and
+1.0% acceptance rate show why the study stopped rather than treating
+more generated text as better text. The result is not evidence that
+classics have been solved. It is evidence that source-preserving
+accessibility can be designed, documented, compared, bounded, and tested
+without collapsing reader support into source substitution.</p>
+<h1 class="unnumbered" id="acknowledgment">Acknowledgment</h1>
+<p>Thanks to AI/LLM model Manus 1.6 for the drafting, formatting and
+solutioning of this paper.</p>
+<h1 id="reproducibility-and-provenance-checklist">Reproducibility and
+Provenance Checklist</h1>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Disclosure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Item</td>
+<td style="text-align: left;">Disclosure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Corpus identity</td>
+<td style="text-align: left;">1,000 distinct English-language Project
+Gutenberg records, stored by canonical identifier with title, author,
+family, source URL, retrieval state, and replacement note.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acquisition</td>
+<td style="text-align: left;">Documented Project Gutenberg rsync mirror
+retrieval, local caching, single-worker/resumable flow, EPUB fallback,
+and explicit same-domain substitutions for missing sources.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sampling frame</td>
+<td style="text-align: left;">Purposeful high-friction reader-support
+corpus; not a random sample of Gutenberg or historical literature.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Artifact states</td>
+<td style="text-align: left;">5,272 core states: original,
+AI-communication, plain-English, source-critical, 272 eligible
+controlled-language, and amalgam conditions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eligibility</td>
+<td style="text-align: left;">Controlled language limited to
+technical/reference records. Ineligible records are N/A.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scoring</td>
+<td style="text-align: left;">100-dimensional deterministic proxy; raw
+profiles, category means, and aggregates retained.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bounded loops</td>
+<td style="text-align: left;">3,000 further candidates across two
+current-session sets; 188 strict accepted gains; early stops at 1.7% and
+1.0% final-round acceptance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Verification</td>
+<td style="text-align: left;">Source URL, preservation text, required
+headings, word range, eligibility alignment, score-record checks, parent
+immutability, positive accepted deltas, and workspace round logs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Non-claims</td>
+<td style="text-align: left;">No human-reader effects, literary ranking,
+formal controlled-language certification, universal generalizability, or
+evidence that proxy saturation equals reader-outcome saturation.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="skills-and-workflow-appendix">Skills and Workflow Appendix</h1>
+<p>This appendix documents the named workflows used to construct,
+assess, analyze, and publish the benchmark. A workflow is a documented
+transformation or verification procedure, not an independent
+experimental condition and not evidence of a human-reader effect. The
+five reader-companion conditions remain the conditions stated in
+Table <a href="#tab:conditions" data-reference-type="ref"
+data-reference="tab:conditions">1</a>; the publication and
+research-support workflows are disclosed separately to make the project
+reproducible without overstating what any workflow validates.</p>
+<h2 id="direct-artifact-generation-and-assessment-workflows">Direct
+artifact-generation and assessment workflows</h2>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 27%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Workflow</th>
+<th style="text-align: left;">Experimental role</th>
+<th style="text-align: left;">Operational method</th>
+<th style="text-align: left;">Boundary and released evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">Experimental role</td>
+<td style="text-align: left;">Operational method</td>
+<td style="text-align: left;">Boundary and released evidence</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI Communication Style</td>
+<td style="text-align: left;">Generated the 1,000 direct
+AI-communication companions.</td>
+<td style="text-align: left;">Frames the reader, task, genre, risk, and
+evidence state before drafting. It leads with the useful claim, names
+consequential actors, defines necessary terminology, separates fact from
+interpretation, and uses headings or lists only where they improve
+retrieval.</td>
+<td style="text-align: left;">This is a directness-and-accountability
+intervention, not a general readability formula. The released
+<code>ai_communication</code> companions preserve source links,
+non-replacement language, and structural markers.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plain-English Expository Prose</td>
+<td style="text-align: left;">Generated the 1,000 plain-English
+companions.</td>
+<td style="text-align: left;">Builds a preservation map, classifies the
+prose function, rebuilds macrostructure and discourse relations,
+clarifies terminology and syntax, then audits source-to-output recall,
+modality, scope, attribution, and causal status.</td>
+<td style="text-align: left;">Plain English is not a low grade-level
+label, a summary, or ASD-STE100 certification. The released
+<code>plain_english</code> companions retain qualifications, source
+boundaries, and necessary technical language.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASD-STE100 Converter</td>
+<td style="text-align: left;">Generated the 272 eligibility-limited
+technical/reference companions.</td>
+<td style="text-align: left;">Uses a five-pass sequence: document
+classification and technical-name registry; vocabulary and approved-word
+review; sentence-structure repair; procedural or descriptive rules; and
+final consistency checking. It applies procedural clarity only where
+task-focused support is appropriate.</td>
+<td style="text-align: left;">The workflow was not applied to literary,
+dramatic, poetic, theological, or other voice-sensitive works. Outputs
+are STE-informed technical/reference aids, not formal ASD-STE100
+certifications; the 728 ineligible works are N/A, not zero.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Extreme-Readability Amalgamation</td>
+<td style="text-align: left;">Generated the 1,000 layered
+extreme-readability amalgams.</td>
+<td style="text-align: left;">Maps the strongest support function across
+prior companions, writes a no-regression contract, and organizes support
+as Scan, Use, and Verify layers. It re-scores the integrated artifact
+against the same reader-processability rubric while preserving source
+links, caveats, and verification routes.</td>
+<td style="text-align: left;">The amalgam is not a substitute edition or
+a claim of literary improvement. The released <code>amalgamated</code>
+companions make the layered route and non-replacement boundary
+inspectable.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reader-Processability Measurement</td>
+<td style="text-align: left;">Defined the 100-dimension deterministic
+assessment vocabulary used for every core artifact and loop
+candidate.</td>
+<td style="text-align: left;">States reader and task scope, scores each
+dimension on the 0–4 anchor scale, retains per-dimension evidence and
+family means, and reports category profiles rather than only a total. It
+treats readability formulas as diagnostic inputs, not the whole
+construct.</td>
+<td style="text-align: left;">The proxy is a structured analyst score,
+not a psychometric scale, a population estimate, or reader-study
+evidence. The release includes all R01–R100 score values, feature
+fields, evidence notes, and aggregate summaries.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fifth-pass Reader-Context and
+Source-Critical workflow</td>
+<td style="text-align: left;">Generated the 1,000 source-critical
+companions added after the initial gauntlet.</td>
+<td style="text-align: left;">Requires six support sections: Source
+Position, Context Before Interpretation, Terms to Unpack, Interpretation
+Boundary, Verification Step, and Next Reading Action. It makes
+provenance, interpretive limits, and source return paths explicit.</td>
+<td style="text-align: left;">This is an experiment-specific workflow
+documented by its protocol and verification records. It does not
+establish the correctness of every contextual interpretation; it makes
+the companion’s authority and checkability visible.</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="research-source-organization-and-publication-workflows">Research,
+source-organization, and publication workflows</h2>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 27%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Workflow</th>
+<th style="text-align: left;">Project role</th>
+<th style="text-align: left;">Operational method</th>
+<th style="text-align: left;">Boundary and released evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">Project role</td>
+<td style="text-align: left;">Operational method</td>
+<td style="text-align: left;">Boundary and released evidence</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Semantic Compilation Full Stack</td>
+<td style="text-align: left;">Supported the organization of complex
+source materials before downstream analysis.</td>
+<td style="text-align: left;">Uses artifact framing, narrative and
+methodological archaeology, semantic construct extraction,
+normalization, deduplication, completion checks, and a canonical
+semantic-ontology representation. Its purpose is to make source
+structure reusable without silently collapsing distinct concepts.</td>
+<td style="text-align: left;">This workflow supports traceability and
+concept organization; it is not a reader-companion condition and its use
+does not validate the corpus scores. Project protocols, manifests, and
+terminology fields provide the released audit trail.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arXiv API Access</td>
+<td style="text-align: left;">Supported disciplined retrieval of
+research metadata during literature development.</td>
+<td style="text-align: left;">Applies bounded API use, a minimum
+interval between requests, contact-identifying user-agent practice,
+caching, timeout handling, and backoff after rate limiting. Bulk
+alternatives are preferred for very large collections.</td>
+<td style="text-align: left;">Literature retrieval did not generate or
+score Gutenberg companions. The paper’s bibliography, research notes,
+and source citations remain the record of literature use.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Multi-Format Paper Publisher</td>
+<td style="text-align: left;">Produced the publication package.</td>
+<td style="text-align: left;">Uses the LaTeX manuscript as the master,
+compiles the PDF, derives Markdown and plain text, creates styled HTML
+with MathJax, creates DOCX, copies figures, and checks package
+integrity.</td>
+<td style="text-align: left;">Format conversion does not change
+experimental data or validate scientific claims. The release contains
+the LaTeX master, all six rendered formats, the four processed figures,
+and the publication/validation scripts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-composition-and-limits">Workflow composition and
+limits</h2>
+<p>The direct companion workflows were assigned different functions
+rather than treated as interchangeable “rewriting styles.” Direct AI
+communication supplied actor–claim framing and action routes;
+plain-English editing supplied definitions and discourse relations;
+controlled language supplied restricted task clarity; the fifth pass
+supplied provenance and interpretation boundaries; and the amalgam
+integrated eligible functions into Scan–Use–Verify. The
+reader-processability workflow scored those visible functions. The
+source-organization, literature-access, and publishing workflows
+supported traceability and release preparation but neither altered the
+proxy definition nor converted proxy results into human outcomes.</p>
+<p>No workflow in this appendix proves human comprehension, speed,
+retention, reading pleasure, literary value, historical correctness,
+universal accessibility, or formal controlled-language certification.
+Those require appropriately designed reader and domain-expert
+studies.</p>
+<h1 id="complete-reader-processability-dimension-register">Complete
+Reader-Processability Dimension Register</h1>
+<p>The complete rubric below is the controlled vocabulary used by the
+deterministic proxy. For the declared reader and task, every dimension
+is scored on the same ordinal scale: 0 = absent or harmful; 1 = weak,
+inconsistent, or repair-heavy; 2 = usable with substantial friction; 3 =
+reliable for the declared reader and task; and 4 = strong, adaptive, and
+independently usable. The dimensions are analytic traces, not a
+validated psychometric instrument.</p>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 25%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;">Distinct dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ID</td>
+<td style="text-align: left;">Family</td>
+<td style="text-align: left;">Distinct dimension</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R01</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Familiarity of core words for the target
+reader</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R02</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Definition timing for technical terms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R03</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Stability of term use across sections</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R04</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Plain-language explanation after needed
+technical language</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R05</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Control of unexplained abbreviations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R06</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Concrete wording for abstract claims</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R07</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Low synonym drift for central
+concepts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R08</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Reader-friendly labels for categories and
+layers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R09</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Manageable lexical density in entry
+sections</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R10</td>
+<td style="text-align: left;">Lexical access</td>
+<td style="text-align: left;">Support for unfamiliar but necessary
+vocabulary</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R11</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Mean sentence burden for the target
+reader</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R12</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Control of long multi-clause
+sentences</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R13</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Explicit grammatical agents</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R14</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Controlled nominalization load</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R15</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Controlled passive voice where action
+matters</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R16</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">One main proposition per sentence when
+possible</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R17</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Clear scope for qualifiers and
+negation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R18</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Low pronoun ambiguity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R19</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Clear parallel syntax in comparisons</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R20</td>
+<td style="text-align: left;">Sentence processing</td>
+<td style="text-align: left;">Direct action syntax in instructions and
+warnings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R21</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Clear connection between adjacent
+sentences</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R22</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Explicit cause–effect links</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R23</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Explicit contrast links</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R24</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Stable topic flow within paragraphs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R25</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Clear referents for examples and
+evidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R26</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Purposeful repetition of central
+terms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R27</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Low redundancy without loss of
+reinforcement</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R28</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Useful transition sentences between
+units</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R29</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Clean separation of claim and support</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R30</td>
+<td style="text-align: left;">Local cohesion</td>
+<td style="text-align: left;">Clean separation of fact, interpretation,
+and hypothesis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R31</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Clear reader promise and document
+purpose</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R32</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Early construct or problem definition</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R33</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Predictable section order</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R34</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Informative headings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R35</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Clear hierarchy of headings and
+subheadings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R36</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Visible progression from orientation to
+use to verification</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R37</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Explicit return to the central
+question</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R38</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Conclusion that synthesizes rather than
+repeats</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R39</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Appropriate scope and length for the
+stated task</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R40</td>
+<td style="text-align: left;">Global discourse</td>
+<td style="text-align: left;">Minimal structural backtracking or
+duplication</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R41</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Definition of the core mechanism</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R42</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Separation of related but non-equivalent
+constructs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R43</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Explanation of causal or functional
+relations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R44</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Use of examples that illuminate rather
+than decorate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R45</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Stated assumptions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R46</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Clear boundary conditions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R47</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Counterexample or failure-case
+support</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R48</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Compression without conceptual
+distortion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R49</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Support for prediction or application</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R50</td>
+<td style="text-align: left;">Conceptual modeling</td>
+<td style="text-align: left;">Preservation of necessary nuance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R51</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Claim-to-source traceability</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R52</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Citation placement near the supported
+claim</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R53</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Distinction between evidence types</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R54</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Clear evidence-status labels</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R55</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Direct statement of uncertainty</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R56</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Direct statement of limitations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R57</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Avoidance of causal overclaiming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R58</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Balance of supporting and disconfirming
+evidence</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R59</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Reader access to reference identity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R60</td>
+<td style="text-align: left;">Evidential processability</td>
+<td style="text-align: left;">Visible separation of diagnostics and
+final outcomes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R61</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Tables used for comparison or retrieval
+tasks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R62</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Figures have descriptive captions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R63</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Figures support, rather than repeat,
+prose</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R64</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Scan-friendly summary devices</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R65</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Consistent table-column logic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R66</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Readable table density</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R67</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">List and callout restraint</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R68</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Stable visual hierarchy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R69</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Fast location of procedures and
+decisions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R70</td>
+<td style="text-align: left;">Visual and navigational
+processability</td>
+<td style="text-align: left;">Cross-format navigation resilience</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R71</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Clear user decision or action</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R72</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Feasible next step</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R73</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Observable success condition</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R74</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Independent-use tool or template</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R75</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Worked example or use case</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R76</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Repair guidance for likely failure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R77</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Appropriate task chunking</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R78</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Support for teach-back or
+reconstruction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R79</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Delayed-application check</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R80</td>
+<td style="text-align: left;">Task and transfer processability</td>
+<td style="text-align: left;">Low dependence on author
+interpretation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R81</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Relevance to reader stakes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R82</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Honest opening tension or question</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R83</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Respectful treatment of reader
+uncertainty</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R84</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Calibrated confidence</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R85</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Low generic or inflated language</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R86</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Proportionate use of examples and
+stories</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R87</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Reader autonomy and agency</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R88</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Clear benefit without manipulation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R89</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Productive conclusion and
+continuation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R90</td>
+<td style="text-align: left;">Rhetorical and motivational support</td>
+<td style="text-align: left;">Tone fit for reader and task</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R91</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Support for readers with varied prior
+knowledge</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R92</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Support for
+English-as-an-additional-language readers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R93</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Support for screen-reader and linear
+reading</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R94</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Low reliance on color-only or image-only
+meaning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R95</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Descriptive alternative text or
+captions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R96</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Avoidance of narrow cultural performance
+norms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R97</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Accessible handling of acronyms and
+notation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R98</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Clear consent, privacy, or data-use
+language when relevant</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R99</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Stable reading experience in PDF, DOCX,
+HTML, and text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R100</td>
+<td style="text-align: left;">Inclusion and format resilience</td>
+<td style="text-align: left;">Explicit reader-scope and accessibility
+limitations</td>
+</tr>
+</tbody>
+</table>
+<h1
+id="repository-release-contents-and-reproduction-boundaries">Repository
+Release Contents and Reproduction Boundaries</h1>
+<p>The repository-ready release converts the data-availability statement
+into a structured upload package. It includes the corpus metadata,
+intermediate companions, per-artifact deterministic score records, loop
+records, verification results, analysis scripts, protocols, rendered
+figures, checksums, and documentation. The release intentionally does
+not redistribute full Project Gutenberg source texts. Each corpus record
+instead retains a canonical identifier and source URL so the primary
+source remains separate from the companion layer.</p>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 17%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Release path</th>
+<th style="text-align: left;">Expected contents</th>
+<th style="text-align: left;">Reproducibility purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Release path</td>
+<td style="text-align: left;">Expected contents</td>
+<td style="text-align: left;">Reproducibility purpose</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>data/corpus/</code></td>
+<td style="text-align: left;">1,000-work CSV manifest, retrieval log,
+source-fallback resolution, and corpus summaries.</td>
+<td style="text-align: left;">Identifies each work, acquisition status,
+provenance, family, adaptation limit, and canonical source route.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>data/companions/</code></td>
+<td style="text-align: left;">4,272 intermediate reader companions:
+1,000 AI-communication, 1,000 plain-English, 272 eligibility-limited
+controlled-language, 1,000 source-critical, and 1,000 amalgamated
+files.</td>
+<td style="text-align: left;">Allows inspection of all generated core
+support artifacts without confusing them with the original works.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>data/scores/</code></td>
+<td style="text-align: left;">Authoritative 5,272-row JSONL score
+record, aggregate summaries, and variant summaries.</td>
+<td style="text-align: left;">Exposes aggregate proxy values, ten family
+means, R01–R100 scores, features, and evidence notes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>data/refinement_loops/</code></td>
+<td style="text-align: left;">First-set 2,000 candidate records and
+second-set 1,000 candidate records, summaries, and parent-state
+logs.</td>
+<td style="text-align: left;">Preserves accepted, rejected, and tied
+candidates so the 188 accepted strict gains and early-stop rules can be
+independently audited.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>verification/</code></td>
+<td style="text-align: left;">Core, fifth-pass, first-loop, and
+second-loop verification JSON, reports, and visual-check notes.</td>
+<td style="text-align: left;">Documents structural gates, source
+preservation, score alignment, positive deltas, parent immutability, and
+stopping conditions.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>code/</code></td>
+<td style="text-align: left;">Retrieval, generation, scoring,
+verification, analysis, figure, loop, publication, and
+package-validation scripts.</td>
+<td style="text-align: left;">Supplies the executable audit trail for
+the documented workflow; scripts may require a local environment and
+public source access.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>docs/</code></td>
+<td style="text-align: left;">README, data dictionary, skills appendix
+source, rubric source, release manifest, checksums, and rights and
+provenance notice.</td>
+<td style="text-align: left;">Explains scope, schemas, package
+integrity, release limitations, and how to reconstruct or inspect
+results.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>paper/</code></td>
+<td style="text-align: left;">LaTeX master, PDF, DOCX, Markdown, HTML,
+TXT, four PNG figures, visual-asset register, and final validation
+report.</td>
+<td style="text-align: left;">Provides the citable manuscript and the
+renderings needed for repository preview, archival, and reuse.</td>
+</tr>
+</tbody>
+</table>
+<p>The repository is an audit and replication resource, not a claim that
+re-running a generative workflow will reproduce identical prose.
+Reproduction at the release level means that a reviewer can inspect the
+frozen artifacts, recompute deterministic scores from the supplied
+records and scripts where dependencies remain available, check figures
+against the score file, and verify the documented acceptance and stop
+decisions. Any reuse must preserve the original-source links, the
+non-replacement status of companions, the controlled-language
+eligibility boundary, and the paper’s non-claims.</p>
+<h1 id="recommended-arxiv-submission-metadata">Recommended arXiv
+Submission Metadata</h1>
+<ul>
+<li><p>Primary category: cs.CL (Computation and Language).</p></li>
+<li><p>Secondary categories: cs.DL (Digital Libraries) and cs.AI
+(Artificial Intelligence).</p></li>
+<li><p>Data availability: the repository-ready release contains the
+corpus manifest, intermediate reader companions, deterministic score
+records, verification outputs, protocols, figures, and scripts as
+downloadable experiment artifacts.</p></li>
+<li><p>Ethics and preservation note: generated companions are
+source-linked aids and should not be redistributed as replacements for
+original works.</p></li>
+</ul>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>Flesch, R. (1948). A new readability yardstick. <em>Journal of
+Applied Psychology</em>, 32(3), 221–233. Kincaid, J. P., Fishburne, R.
+P., Rogers, R. L., &amp; Chissom, B. S. (1975). <em>Derivation of new
+readability formulas</em>. Naval Technical Training Command Research
+Branch Report 8–75. Dale, E., &amp; Chall, J. S. (1948). A formula for
+predicting readability. <em>Educational Research Bulletin</em>, 27,
+11–20. McNamara, D. S., &amp; Kintsch, W. (1996). Learning from texts:
+Effects of prior knowledge and text coherence. <em>Discourse
+Processes</em>, 22(3), 247–288. Graesser, A. C., McNamara, D. S.,
+Louwerse, M. M., &amp; Cai, Z. (2004). Coh-Metrix: Analysis of text on
+cohesion and language. <em>Behavior Research Methods, Instruments, &amp;
+Computers</em>, 36, 193–202. Schwarm, S. E., &amp; Ostendorf, M. (2005).
+Reading level assessment using support vector machines and statistical
+language models. In <em>ACL</em> (pp. 523–530). Collins-Thompson, K.,
+&amp; Callan, J. (2005). Predicting reading difficulty with statistical
+language models. <em>JASIST</em>, 56(13), 1448–1462. Pitler, E., &amp;
+Nenkova, A. (2008). Revisiting readability: A unified framework for
+predicting text quality. In <em>EMNLP</em> (pp. 186–195). Crossley, S.
+A., Greenfield, J., &amp; McNamara, D. S. (2008). Assessing text
+readability using cognitively based indices. <em>TESOL Quarterly</em>,
+42(3), 475–493. Crossley, S. A., Skalicky, S., &amp; Dascalu, M. (2019).
+Moving beyond classic readability formulas: New methods and new models.
+<em>Journal of Research in Reading</em>, 42(3–4), 541–561. Crossley, S.
+A., Heintz, A., Choi, J. S., Batchelor, J., Karimi, M., &amp;
+Malatinszky, A. (2023). A large-scaled corpus for assessing text
+readability. <em>Behavior Research Methods</em>, 55, 491–507.
+https://doi.org/10.3758/s13428-022-01802-x Chandrasekar, R., Doran, C.,
+&amp; Srinivas, B. (1996). Motivations and methods for text
+simplification. In <em>COLING</em> (pp. 1041–1044). Petersen, S. E.,
+&amp; Ostendorf, M. (2007). Text simplification for language learners: A
+corpus analysis. In <em>Workshop on Speech and Language Technology in
+Education</em>. Xu, W., Napoles, C., Pavlick, E., Chen, Q., &amp;
+Callison-Burch, C. (2016). Optimizing statistical machine translation
+for text simplification. <em>TACL</em>, 4, 401–415. Zhang, X., &amp;
+Lapata, M. (2017). Sentence simplification with deep reinforcement
+learning. In <em>EMNLP</em> (pp. 584–594). Martin, L., Fan, A., de la
+Clergerie, E., Bordes, A., &amp; Sagot, B. (2020). MUSS: Multilingual
+unsupervised sentence simplification by mining paraphrases. In
+<em>EMNLP</em> (pp. 1964–1976). Alva-Manchego, F., Martin, L., Scarton,
+C., Specia, L., &amp; Xu, W. (2020). ASSET: A dataset for tuning and
+evaluation of text simplification models with multiple rewriting
+transformations. In <em>ACL</em> (pp. 4668–4679). Štajner, S. (2021).
+Automatic text simplification for social good: Progress and challenges.
+<em>Findings of ACL-IJCNLP</em>, 2637–2652. Agrawal, S., &amp; Carpuat,
+M. (2024). Do text simplification systems preserve meaning? A human
+evaluation via reading comprehension. <em>Transactions of the
+Association for Computational Linguistics</em>, 12, 432–448. <a
+href="https://doi.org/10.1162/tacl_a_00653"
+class="uri">https://doi.org/10.1162/tacl_a_00653</a> Alva-Manchego, F.,
+et al. (2021). ASSET: A dataset for tuning and evaluation of text
+simplification models with multiple rewriting transformations.
+<em>ACL</em>. Banić, A., Fidahić, M., Šuto, J., Roje, R., Vuka, I.,
+Puljak, L., &amp; Buljan, I. (2022). Conclusiveness, linguistic
+characteristics and readability of Cochrane plain language summaries of
+intervention reviews. <em>BMC Medical Research Methodology</em>, 22,
+240. https://doi.org/10.1186/s12874-022-01721-7 Rosenberg, A., Walker,
+J., Griffiths, S., &amp; Jenkins, R. (2023). Plain language summaries:
+Enabling increased diversity, equity, inclusion and accessibility in
+scholarly publishing. <em>Learned Publishing</em>, 36(1), 109–118.
+https://doi.org/10.1002/leap.1524 Van Mierlo, W. (2022). The scholarly
+edition as digital experience: Reading, editing, curating. <em>Textual
+Cultures</em>, 15(1). https://doi.org/10.14434/tc.v15i1.34504 Zethsen,
+K. K. (2009). Intralingual translation: An attempt at description.
+<em>Meta</em>, 54(4), 795–812. Hill-Madsen, A. (2019). The heterogeneity
+of intralingual translation. <em>Meta</em>, 64(1), 203–226. Luo, S.
+(2019). What can intralingual translation do? <em>Translation
+Studies</em>, 12(3), 261–276. Gerlach, M., &amp; Font-Clos, F. (2020). A
+standardized Project Gutenberg corpus for statistical analysis of
+natural language and quantitative linguistics. <em>Entropy</em>, 22(1),
+126. https://doi.org/10.3390/e22010126 Gebru, T., Morgenstern, J.,
+Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé III, H., &amp;
+Crawford, K. (2021). Datasheets for datasets. <em>Communications of the
+ACM</em>, 64(12), 86–92. Bender, E. M., &amp; Friedman, B. (2018). Data
+statements for natural language processing: Toward mitigating system
+bias and enabling better science. <em>TACL</em>, 6, 587–604. Pushkarna,
+M., Zaldivar, A., &amp; Kjartansson, O. (2022). Data cards: Purposeful
+and transparent dataset documentation for responsible AI. In
+<em>FAccT</em> (pp. 1776–1826). https://doi.org/10.1145/3531146.3533231
+Kapoor, S., Cantrell, E. M., et al. (2024). REFORMS: Consensus-based
+recommendations for machine-learning-based science. <em>Science
+Advances</em>, 10(18), eadk3452. https://doi.org/10.1126/sciadv.adk3452
+Project Gutenberg. (2026). Offline catalogs and feeds; mirroring how-to.
+<a href="https://www.gutenberg.org/ebooks/offline_catalogs.html"
+class="uri">https://www.gutenberg.org/ebooks/offline_catalogs.html</a>;
+<a href="https://www.gutenberg.org/help/mirroring.html"
+class="uri">https://www.gutenberg.org/help/mirroring.html</a>.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+variant,label,Lexical access,Sentence processing,Local cohesion,Global discourse,Conceptual modeling,Evidential processability,Visual and navigational processability,Task and transfer processability,Rhetorical and motivational support,Inclusion and format resilience
+original_excerpt,Original high-friction unit,1.368,1.006,1.001,1.0,2.0,1.0,0.001,0.0,1.0,1.0
+ai_communication,AI communication companion,2.4,2.706,3.0,3.0,3.0,4.0,2.089,3.0,3.6,2.819
+plain_english,Plain-English companion,3.002,3.0,3.0,3.027,3.0,3.0,2.135,3.39,3.0,3.134
+source_critical,Reader-context companion,3.0,3.0,3.125,3.125,3.2,4.0,3.313,3.8,3.0,3.45
+ste_companion,ASD-STE100 technical companion,3.0,4.0,3.0,3.0,3.0,3.0,2.382,4.0,3.0,3.845
+amalgamated,Extreme-readability amalgam,3.553,3.709,4.0,4.0,3.969,4.0,4.0,3.997,4.0,4.0

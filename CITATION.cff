@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its frozen release artifacts, please cite the paper and this v1.0.0 release."
+title: "Source-Preserving Reader Companions and Bounded Refinement: A 1,000-Work Gutenberg Benchmark"
+version: 1.0.0
+date-released: 2026-08-24
+authors:
+  - family-names: Pajo
+    given-names: Paul
+    email: paulamerigo.pajojr@benilde.edu.ph
+repository-code: "https://github.com/pageman/gutenberg-reader-processability"
+abstract: "A source-preserving reader-companion benchmark across 1,000 Project Gutenberg works, 5,272 scored core artifacts, and 3,000 bounded refinement candidates."
+keywords:
+  - reader processability
+  - readability
+  - Project Gutenberg
+  - digital humanities
+  - text simplification
+  - reproducibility
+license: MIT
