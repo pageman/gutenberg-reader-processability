@@ -1,5 +1,10 @@
 [
   {
+    "path": ".gitattributes",
+    "bytes": 298,
+    "sha256": "8e74ed1f3e2ca7119217312980b7ca65fccbd65f12d5bb4e4ff13065bf270c6a"
+  },
+  {
     "path": ".github/workflows/verify-release.yml",
     "bytes": 399,
     "sha256": "fd53af222ea905c516748eb5a6f031983e01326c7f394d5ec85044a264ef34da"
@@ -236,8 +241,8 @@
   },
   {
     "path": "code/refresh_integrity.py",
-    "bytes": 1242,
-    "sha256": "84ead1a5dd97089ae4db0a8f6d40181e52b82252421a703fc32925fb4dcad507"
+    "bytes": 1314,
+    "sha256": "0da10dae32a18571cd66f7cdc707316233bba8c6fe48d85fbc9b2c1662765d29"
   },
   {
     "path": "code/validate_final_paper_package.py",

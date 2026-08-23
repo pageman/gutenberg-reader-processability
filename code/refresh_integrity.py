@@ -24,6 +24,8 @@ def main() -> None:
     rows = []
     lines = []
     for path in sorted(ROOT.rglob("*")):
+        if ".git" in path.relative_to(ROOT).parts:
+            continue
         if not path.is_file() or path.resolve() in EXCLUDED:
             continue
         relative = path.relative_to(ROOT).as_posix()
