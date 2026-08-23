@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,9 +24,13 @@ def digest(path: Path) -> str:
 def main() -> None:
     rows = []
     lines = []
-    for path in sorted(ROOT.rglob("*")):
-        if ".git" in path.relative_to(ROOT).parts:
-            continue
+    tracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"],
+        check=True,
+        capture_output=True,
+    ).stdout.split(b"\0")
+    for raw_path in sorted(path for path in tracked if path):
+        path = ROOT / raw_path.decode("utf-8")
         if not path.is_file() or path.resolve() in EXCLUDED:
             continue
         relative = path.relative_to(ROOT).as_posix()
